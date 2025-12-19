@@ -1,0 +1,58 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { getCollection } from "astro:content";
+
+const lessons = await getCollection("lessons");
+const sortedLessons = lessons.sort(
+  (a, b) => a.data.order - b.data.order
+);
+---
+
+<Layout>
+  <section class="section">
+    <div class="container content">
+
+      <h1 class="title is-2">Web Basics</h1>
+      <p class="subtitle is-5">
+        A calm introduction to how the web really works.
+      </p>
+
+      <hr />
+
+      <h2 class="title is-4">What you’ll learn</h2>
+      <ul>
+        <li>How browsers and servers communicate</li>
+        <li>What happens behind every website</li>
+        <li>Why modern tools exist</li>
+      </ul>
+
+      <hr />
+
+      <h2 class="title is-4">Lessons</h2>
+
+      <ol>
+        {sortedLessons.map((lesson) => (
+          <li>
+            <a href={`/learn/${lesson.slug}`}>
+              {lesson.data.title}
+            </a>
+          </li>
+        ))}
+      </ol>
+
+      <hr />
+
+      <p class="has-text-grey">
+        No account. No certificate. Learn at your own pace.
+      </p>
+
+      <a
+        class="button is-link is-light mt-4"
+        href={`/learn/${sortedLessons[0].slug}`}
+      >
+        Start learning →
+      </a>
+
+    </div>
+  </section>
+</Layout>

@@ -1,0 +1,29 @@
+---
+import { getCollection } from "astro:content";
+import Layout from "../../layouts/Layout.astro";
+
+/* 1️⃣ Tell Astro which pages to generate */
+export async function getStaticPaths() {
+  const lessons = await getCollection("lessons");
+
+  return lessons.map((lesson) => ({
+    params: { slug: lesson.slug },
+    props: { lesson },
+  }));
+}
+
+/* 2️⃣ Receive the lesson for this page and render MDX content */
+const { lesson } = Astro.props;
+const { Content } = await lesson.render();
+---
+
+<Layout>
+  <section class="section">
+    <div class="container">
+      <div class="content">
+        <h1>{lesson.data.title}</h1>
+        <Content />
+      </div>
+    </div>
+  </section>
+</Layout>
